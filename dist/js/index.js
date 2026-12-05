@@ -8,5 +8,5 @@ function divide(a, b) {
 }
 const result = divide(10, 6);
 console.log(result.toFixed(2));
-console.log(divide(10, 5)); // This will throw an error
+console.log(divide(10, 5));
 //# sourceMappingURL=index.js.map

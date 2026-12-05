@@ -9,4 +9,4 @@ function divide(a : number,b : number) :number {
 
 const result = divide(10,6);
 console.log(result.toFixed(2));
-console.log(divide(10, 5)); // This will throw an error
+console.log(divide(10, 5)); 
