@@ -5,6 +5,5 @@ const player1 = [
     ["Bob", 28, true]
 ];
 const cart = [1, 2, 3];
-cart.push(4);
 console.log(cart);
 //# sourceMappingURL=objectdefind.js.map
