@@ -9,6 +9,7 @@ type Task = {
 const form = document.querySelector("#task-form") as HTMLFormElement;
 const input = document.querySelector("#task-input") as HTMLInputElement;
 const taskList = document.querySelector("#task-list") as HTMLUListElement;
+const exportButton = document.querySelector("#export") as HTMLButtonElement;
 
 
 let tasks: Task[] = [];
@@ -36,6 +37,9 @@ function renderTasks() : void {
         const checkbox = document.createElement("input");
         checkbox.type = "checkbox";
         checkbox.checked = task.completed;
+        checkbox.addEventListener("change", () => {
+            task.completed = checkbox.checked;
+        });
         div.appendChild(checkbox);
         const span = document.createElement("span");
         span.textContent = task.title;
@@ -56,6 +60,16 @@ form.addEventListener("submit", (event) => {
     }
 });
 
+exportButton.addEventListener("click", () => {
+    const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(tasks));
+    const downloadAnchorNode = document.createElement("a");
+    downloadAnchorNode.href = dataStr;
+    downloadAnchorNode.download = "tasks.json";
+    document.body.appendChild(downloadAnchorNode);
+    downloadAnchorNode.click();
+    document.body.removeChild(downloadAnchorNode);
+    console.log(tasks)
+});
 
 CrateSampleTask();
 renderTasks();
