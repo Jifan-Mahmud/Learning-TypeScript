@@ -2,18 +2,34 @@
 node_modules/
 
 # Logs
+logs/
+*.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
+# TypeScript & Vite cache/build
+*.tsbuildinfo
+dist-ssr/
+.vite/
+coverage/
+
 # Environment variables
 .env
-.env.local
+.env.*
+!.env.example
+*.local
+
+# Editor & temp files
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*tempCodeRunnerFile*
 
 # OS files
 .DS_Store
 Thumbs.db
 
-# Build output (uncomment if you don't want to track compiled JS in Git)
+# Root build output (uncomment and run `git rm -r --cached dist` if you want to stop tracking root dist/)
 # dist/
